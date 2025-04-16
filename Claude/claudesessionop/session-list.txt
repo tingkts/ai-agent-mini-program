@@ -1,0 +1,86 @@
+﻿Claude Code session 清單
+
+  匯出時間：2026-12-18 11:52:45
+  範圍：Windows + WSL ting + thor + ironman
+  名稱：claude -r 顯示的名稱（自訂名稱 > AI 標題 > 最後一句提示）
+
+
+Windows（14 個）
+
+┌────┬─────────────┬────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────┬──────────────────────────────────────┐
+│  # │ 最後使用    │ Session 名稱                                               │ 專案路徑                                                                               │ Session ID                           │
+├────┼─────────────┼────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────┼──────────────────────────────────────┤
+│  1 │ 12-18 11:52 │ claude session op（目前 session）                          │ C:\Users\tingsung                                                                      │ 9127bfcb-f607-4c02-8921-f688b87886f5 │
+│  2 │ 12-18 11:47 │ yocto > ms5629 renew202612 > nas ms5629 更新 ?             │ D:\trash.3\imx-yocto                                                                   │ 72b87137-8a9a-4cd4-b64f-3d62ff24cee5 │
+│  3 │ 12-18 11:45 │ ai-agent-mini-program git op                               │ C:\Users\tingsung\Desktop\trash\ai-agent-mini-program                                  │ c3545cb7-cb10-4be3-9fbf-5a05a53e1cea │
+│  4 │ 12-18 11:35 │ yocto > ms5629 renew202612 > mtk yocto bsp 初探            │ D:\trash.3\imx-yocto                                                                   │ a6f74997-7d1b-4c1d-bde5-778eef5ffe57 │
+│  5 │ 12-18 11:18 │ outlook op                                                 │ C:\Users\tingsung\Desktop\workspace\outlook操作                                        │ de5180b1-631b-45bc-9b8d-2142326d44d2 │
+│  6 │ 12-17 17:04 │ yocto > ms5629 > wsl mount ms5629 yocto bsp vhdx           │ F:\vmdk-vhdx\ms5629                                                                    │ 44558813-58ae-499e-bf05-d5a2dc0677cc │
+│  7 │ 12-16 13:28 │ windows terminal 行高調整                                  │ C:\Users\tingsung\Desktop\trash\ai-agent-mini-program\Claude\windowsterminallineheight │ 79b54319-36d9-4367-896a-0ad4f781f1ba │
+│  8 │ 12-15 17:45 │ yocto > yocto 知識複習                                     │ D:\trash.3\imx-yocto                                                                   │ 87cf4ff5-539e-4558-a679-034595776e73 │
+│  9 │ 12-07 11:35 │ mount thor , ironman                                       │ C:\Users\tingsung\Desktop\workspace                                                    │ 6939868f-9daf-4f9b-821a-cc064223bc10 │
+│ 10 │ 12-07 11:35 │ ssh thor , ironman                                         │ C:\Users\tingsung\Desktop\workspace                                                    │ 9d8df544-4b2a-4ca8-9d48-c199ec1b63ae │
+│ 11 │ 12-04 17:38 │ jetson-orin-nano-jetpack6.2.2-deepstream-lpr-demo-錄製影片 │ C:\Users\tingsung\Desktop\workspace\jetson-orin-nano-lpr-video                         │ 9f120bb0-e0ab-41f6-9daf-c3aec779d5af │
+│ 12 │ 12-04 13:35 │ statusline 設置                                            │ C:\Users\tingsung                                                                      │ 33573247-ad28-41ae-bda6-405e90c6d28c │
+│ 13 │ 12-01 10:41 │ claude diff                                                │ C:\Users\tingsung                                                                      │ 4ff0337d-e5d5-435d-abc4-ff162d516096 │
+│ 14 │ 11-20 17:36 │ msi-acs-ansible Q&A                                        │ Z:\trash\msi-acs-ansible                                                               │ 6b93cbb2-f089-4836-94bd-74be64d6b05c │
+└────┴─────────────┴────────────────────────────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────────────────┴──────────────────────────────────────┘
+
+
+WSL ting（24 個）
+
+┌────┬─────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────┬──────────────────────────────────────┐
+│  # │ 最後使用    │ Session 名稱                                                                                             │ 專案路徑                                                                 │ Session ID                           │
+├────┼─────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────┼──────────────────────────────────────┤
+│  1 │ 12-18 11:28 │ yocto > ms5629 renew202612 > mtk g520 rity-scarthgap bsp > emulator                                      │ /mnt/wsl/mtk-yocto-bsp-rity-scarthgap                                    │ 5fd6d0e0-f03a-4528-b658-51d2f941b62e │
+│  2 │ 12-18 11:28 │ yocto > ms5629 renew202612 > mtk g520 rity-scarthgap bsp > sync build                                    │ /mnt/wsl/mtk-yocto-bsp-rity-scarthgap                                    │ 3867aa36-de68-4c34-a286-5af1ec9b9a3f │
+│  3 │ 12-18 11:28 │ yocto > ms5629 renew202612 > mtk g520 rity-scarthgap bsp > desktop graphic                               │ /mnt/wsl/mtk-yocto-bsp-rity-scarthgap                                    │ 76423d6a-af77-4480-9fcc-1df0593552e4 │
+│  4 │ 12-18 11:28 │ yocto > ms5629 renew202612 > mtk g520 rity-scarthgap bsp > wic.img / aiotflash.tar , emmc layout         │ /mnt/wsl/mtk-yocto-bsp-rity-scarthgap                                    │ 449872bf-8f0f-4db2-8286-afbf37288361 │
+│  5 │ 12-18 11:28 │ yocto > ms5629 renew202612 > mtk g520 rity-scarthgap bsp > BootROM -> bl2 -> bl3 -> * -> uboot -> kernel │ /mnt/wsl/mtk-yocto-bsp-rity-scarthgap                                    │ f87a1ca0-6814-4feb-a3cf-3750c0131891 │
+│  6 │ 12-18 11:28 │ yocto > ms5629 renew202612 > mtk g520 rity-scarthgap bsp > project config                                │ /mnt/wsl/mtk-yocto-bsp-rity-scarthgap                                    │ 9f47de12-0387-4ba5-85ec-6687de086d6a │
+│  7 │ 12-18 11:26 │ yocto > ms5629 > nxp imx8qm kirkstone bsp > kernel Q&A                                                   │ /mnt/wsl/imx-5.15.71_2.2.1-yocto-ms5629                                  │ 8a01d0fd-0cf7-4251-ae93-9ccd40e255ba │
+│  8 │ 12-18 11:26 │ yocto > ms5629 > nxp imx8qm kirkstone bsp > download archive fixed version                               │ /mnt/wsl/imx-5.15.71_2.2.1-yocto-ms5629                                  │ 7f3fbad8-6e33-41a6-9627-a97bf7217353 │
+│  9 │ 12-18 11:26 │ yocto > ms5629 > nxp imx8qm kirkstone bsp > how to config to build cnh                                   │ /mnt/wsl/imx-5.15.71_2.2.1-yocto-ms5629                                  │ ef5775e5-a6fe-40e1-950c-6665d1d37c45 │
+│ 10 │ 12-18 11:26 │ yocto > ms5629 > nxp imx8qm kirkstone bsp > QT is native support                                         │ /mnt/wsl/imx-5.15.71_2.2.1-yocto-ms5629                                  │ 1b60761d-75c6-4553-80b3-62eeada4a833 │
+│ 11 │ 12-18 11:26 │ yocto > ms5629 > nxp imx8qm kirkstone bsp > python tkinter support                                       │ /mnt/wsl/imx-5.15.71_2.2.1-yocto-ms5629                                  │ 4accfb82-eee0-42f3-8621-a2c9767a86ee │
+│ 12 │ 12-17 17:51 │ ai-agent-mini-program git op                                                                             │ /home/ting/IDETool/ai-agent-mini-program                                 │ 6414fde2-e47b-4a65-a1bf-8234365c40e1 │
+│ 13 │ 11-30 16:53 │ session 有效期限與永久保存                                                                               │ /home/ting                                                               │ 6d2108e1-bbad-4ed1-b6c6-9b12204ac364 │
+│ 14 │ 11-30 16:52 │ jetson-orin-nano-jetpack6.2.2__cnh-demo-2026.11__demo-camera-4-preview (previous)                        │ /media/jetsonorinnanohome/task-demo-chat/camera4previewinone             │ be04a889-6829-4515-93ef-0fe83cffdc46 │
+│ 15 │ 11-26 13:36 │ WSL 自定義設定遷移至 Ubuntu 虛擬機（AI 標題）                                                            │ /home/ting                                                               │ f4541912-ca87-463a-8487-4b0d6f2cf9b9 │
+│ 16 │ 11-26 12:50 │ skill list-modification 修改清單技能                                                                     │ /home/ting                                                               │ f95aebfc-8d15-48f1-bbf1-5568d7d18b43 │
+│ 17 │ 11-23 16:52 │ 把這邊 wsl 的 skills clone 到 Windows 主機 , acs-thor                                                    │ /home/ting                                                               │ 700df09d-d170-46fc-81f6-9b2f0b050b34 │
+│ 18 │ 11-23 16:14 │ skill claude-env-report 載入的規則、記憶與技能來源                                                       │ /home/ting                                                               │ 22477464-9927-4734-aef2-44e78f1f041c │
+│ 19 │ 11-20 10:32 │ jetson-orin-nano-jetpack6.2.2__cnh-demo-2026.11__demo-camera-4-preview                                   │ /media/jetsonorinnanohome/task-demo-chat/camera4previewinone             │ 9450c959-9386-48c3-a66a-2e6eb631932b │
+│ 20 │ 11-19 11:03 │ jetson-orin-nano-jetpack6.2.2__cnh-demo-2026.11__demo-launcher-headliner-cap                             │ /media/jetsonorinnanohome                                                │ d3662d27-0fdc-449a-a724-75a566d9bb81 │
+│ 21 │ 11-19 11:02 │ jetson-orin-nano-jetpack6.2.2__cnh-demo-2026.11__demo-launcher-all-by-keyboard-1-2-3-4                   │ /media/jetsonorinnanohome/task-demo-chat/msi-cab-demo-2026-11-12-f17a051 │ 15809536-d7f7-4279-a5e3-a6263a2197e2 │
+│ 22 │ 11-18 11:42 │ jetson-orin-nano-jetpack6.2.2__cnh-demo-2026.11__set-usb-audio-cm102                                     │ /home/ting                                                               │ 9ccf05ce-50df-4401-9a5a-c5bedcdd1cff │
+│ 23 │ 11-18 11:34 │ jetson-orin-nano-jetpack6.2.2__cnh-demo-2026.11__headliner-cap-Q&A                                       │ /media/jetsonorinnanohome/task-demo-chat/msi-cab-demo-2026-11-12-f17a051 │ 7aed6a3f-79b5-4a71-958c-8000129f4159 │
+│ 24 │ 11-17 17:55 │ 請進入（最後提示）                                                                                       │ /media/jetsonorinnanohome                                                │ 451eec5e-f891-43c0-a291-e38ca8bb57aa │
+└────┴─────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────┴──────────────────────────────────────────────────────────────────────────┴──────────────────────────────────────┘
+
+
+thor（tingsung@172.16.127.109）（3 個）
+
+┌───┬─────────────┬────────────────────────────┬───────────────────────────────────────┬──────────────────────────────────────┐
+│ # │ 最後使用    │ Session 名稱               │ 專案路徑                              │ Session ID                           │
+├───┼─────────────┼────────────────────────────┼───────────────────────────────────────┼──────────────────────────────────────┤
+│ 1 │ 12-17 17:52 │ ctop                       │ /home/tingsung                        │ 1d94aff1-1fcf-4bb0-96d2-320640962eb4 │
+│ 2 │ 12-11 13:54 │ ms5586 repo op             │ /mnt/ssdx4/tingsung/ms5586/ms5586-bsp │ 16927ba6-fcd2-4851-9079-3653359e6c81 │
+│ 3 │ 12-04 15:25 │ sudo 免密碼設定（AI 標題） │ /home/tingsung                        │ 07dceee7-28d4-4bb0-8fa8-8f376bc6610f │
+└───┴─────────────┴────────────────────────────┴───────────────────────────────────────┴──────────────────────────────────────┘
+
+
+ironman（tingsung@172.16.127.108）（2 個）
+
+┌───┬─────────────┬────────────────┬───────────────────────────┬──────────────────────────────────────┐
+│ # │ 最後使用    │ Session 名稱   │ 專案路徑                  │ Session ID                           │
+├───┼─────────────┼────────────────┼───────────────────────────┼──────────────────────────────────────┤
+│ 1 │ 12-07 15:53 │ ctop           │ /home/tingsung            │ 1d94aff1-1fcf-4bb0-96d2-320640962eb4 │
+│ 2 │ 12-07 15:51 │ ms5586 repo op │ /home/tingsung/ms5586home │ b48fb804-9111-43f3-9a1e-8ae85e365212 │
+└───┴─────────────┴────────────────┴───────────────────────────┴──────────────────────────────────────┘
+
+
+備註
+  * 專案路徑取自 session 紀錄裡的實際工作目錄（cwd）；紀錄裡沒有 cwd 時才由資料夾名稱推測，可能不準。
+  * 接續 session：在它所屬的環境 cd 到專案路徑，執行  claude -r <Session ID>
+  * 表格請用等寬字型檢視（VS Code、Windows Terminal 的 Get-Content / cat）；記事本的中文字寬可能對不齊。

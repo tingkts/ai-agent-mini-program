@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mumuloctracker</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --green: #16a34a;
+      --red: #dc2626;
+      --purple: #7c3aed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+    .sidebar {
+      width: 380px;
+      min-width: 320px;
+      max-width: 45vw;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      z-index: 10;
+    }
+    .header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .status-card {
+      margin: 12px 16px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .status-card.error {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+    .status-card.history-banner {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+    }
+    select.history-select {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 12px;
+      max-width: 175px;
+      cursor: pointer;
+    }
+    button.save-btn {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
+    }
+    button.save-btn:hover { background: #15803d; }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .controls {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { background: #f1f5f9; }
+    button.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    button.primary:hover { background: #1d4ed8; }
+    .date-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .date-row input[type="date"] {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 12px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #fafcff;
+    }
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .stat-value {
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .timeline {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 12px 16px;
+    }
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .point-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      background: #fff;
+    }
+    .point-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .point-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .point-idx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: #fff;
+      background: var(--primary);
+      margin-right: 6px;
+    }
+    .point-idx.start { background: var(--green); }
+    .point-idx.latest { background: var(--red); }
+    .point-dist {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .point-addr {
+      font-size: 12px;
+      color: #334155;
+      margin-bottom: 2px;
+    }
+    .point-meta {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-del {
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      color: #dc2626;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .btn-del:hover {
+      background: #fee2e2;
+      border-color: #f87171;
+    }
+    .map-wrap {
+      flex: 1;
+      position: relative;
+      height: 100vh;
+    }
+    #map {
+      width: 100%;
+      height: 100%;
+    }
+    .legend {
+      position: absolute;
+      bottom: 18px;
+      right: 14px;
+      z-index: 500;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      display: flex;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .num-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    }
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; max-width: 100%; height: 48vh; border-right: none; border-bottom: 1px solid var(--border); }
+      .map-wrap { height: 52vh; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="header">
+      <h1>
+        <span>mumuloctracker</span>
+        <span class="badge" id="thresholdBadge">輪詢 3 分鐘 / 距離門檻 100 米</span>
+      </h1>
+    </div>
+
+    <div id="statusCard" class="status-card">載入狀態中...</div>
+
+    <div class="controls">
+      <div class="btn-row">
+        <button id="btnToday" class="active" onclick="setQuickRange('today')">今天</button>
+        <select id="historySelect" class="history-select" onchange="onHistorySelectChange()" title="切換歷史軌跡">
+          <option value="">目前即時軌跡</option>
+        </select>
+        <button id="btn7d" onclick="setQuickRange('7d')">近 7 天</button>
+        <button id="btnAll" onclick="setQuickRange('all')">全部</button>
+      </div>
+      <div class="btn-row">
+        <button id="btnForceRefresh" class="primary" onclick="triggerForceRefresh()">⚡ 立即更新</button>
+        <button id="btnSaveHistory" class="save-btn" onclick="saveToHistory()">💾 Save to History</button>
+        <button onclick="openHistoryManager()">📂 管理 History</button>
+        <button onclick="loadData(true)">重整</button>
+        <button onclick="exportCsv()">匯出 CSV</button>
+      </div>
+      <div class="date-row">
+        <input type="date" id="startDate" onchange="onCustomDateChange()" />
+        <span>～</span>
+        <input type="date" id="endDate" onchange="onCustomDateChange()" />
+        <label style="display:flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer;">
+          <input type="checkbox" id="autoRefresh" checked />
+          自動更新
+        </label>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-label">已記錄軌跡點</div>
+        <div class="stat-value" id="statCount">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">累計移動距離</div>
+        <div class="stat-value" id="statDist">0.00 km</div>
+      </div>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+  </aside>
+
+  <main class="map-wrap">
+    <div id="map"></div>
+    <div class="legend">
+      <span class="legend-item"><span class="dot" style="background:#16a34a"></span>起點</span>
+      <span class="legend-item"><span class="dot" style="background:#2563eb"></span>軌跡點</span>
+      <span class="legend-item"><span class="dot" style="background:#dc2626"></span>最新紀錄</span>
+      <span class="legend-item"><span class="dot" style="background:#7c3aed"></span>即時位置</span>
+    </div>
+  </main>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([25.0330, 121.5654], 13);
+
+    const googleRoad = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-TW&x={x}&y={y}&z={z}', {
+      maxZoom: 20,
+      subdomains: ['0', '1', '2', '3'],
+      attribution: '&copy; Google Maps'
+    }).addTo(map);
+
+    const googleHybrid = L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=zh-TW&x={x}&y={y}&z={z}', {
+      maxZoom: 20,
+      subdomains: ['0', '1', '2', '3'],
+      attribution: '&copy; Google Maps'
+    });
+
+    const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    });
+
+    L.control.layers({
+      'Google 地圖': googleRoad,
+      'Google 衛星混合': googleHybrid,
+      'OpenStreetMap': osm
+    }).addTo(map);
+
+    const trajectoryLayer = L.layerGroup().addTo(map);
+    const markersById = new Map();
+    let latestStatusCache = null;
+    let selectedHistoryId = '';
+    let hasFittedOnce = false;
+
+    function fmtMinutesAgo(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      const diffSec = Math.max(0, (Date.now() - d.getTime()) / 1000);
+      const mins = diffSec / 60;
+      if (mins < 1) return '剛剛（< 1 分鐘前）';
+      if (mins < 60) return `${mins.toFixed(1)} 分鐘前`;
+      const hrs = Math.floor(mins / 60);
+      const rem = Math.round(mins % 60);
+      return `${hrs} 小時 ${rem} 分鐘前`;
+    }
+
+    function fmtIntervalMinutes(seconds) {
+      if (seconds == null || isNaN(seconds) || seconds < 0) return '—';
+      const mins = seconds / 60;
+      if (mins < 60) return `${mins.toFixed(1)} 分鐘`;
+      const hrs = Math.floor(mins / 60);
+      const rem = Math.round(mins % 60);
+      return `${hrs} 小時 ${rem} 分鐘`;
+    }
+
+    function fmtDateInput(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function fmtTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleString('zh-TW', {
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: false
+      });
+    }
+
+    function fmtDist(meters) {
+      if (meters == null) return '0 m';
+      if (meters >= 1000) return `${(meters / 1000).toFixed(2)} km`;
+      return `${Math.round(meters)} m`;
+    }
+
+    function setActiveBtn(id) {
+      ['btnToday', 'btn7d', 'btnAll'].forEach(k => {
+        document.getElementById(k).classList.toggle('active', k === id);
+      });
+    }
+
+    function setQuickRange(mode) {
+      selectedHistoryId = '';
+      document.getElementById('historySelect').value = '';
+      const startEl = document.getElementById('startDate');
+      const endEl = document.getElementById('endDate');
+      const now = new Date();
+      if (mode === 'today') {
+        const today = fmtDateInput(now);
+        startEl.value = today;
+        endEl.value = today;
+        setActiveBtn('btnToday');
+      } else if (mode === '7d') {
+        const prev = new Date(now.getTime() - 6 * 86400000);
+        startEl.value = fmtDateInput(prev);
+        endEl.value = fmtDateInput(now);
+        setActiveBtn('btn7d');
+      } else {
+        startEl.value = '';
+        endEl.value = '';
+        setActiveBtn('btnAll');
+      }
+      loadData(true);
+    }
+
+    function onCustomDateChange() {
+      selectedHistoryId = '';
+      document.getElementById('historySelect').value = '';
+      setActiveBtn('');
+      loadData(true);
+    }
+
+    async function loadHistoryOptions(preserveSelection = true) {
+      try {
+        const res = await fetch('/api/histories');
+        if (!res.ok) return;
+        const data = await res.json();
+        const select = document.getElementById('historySelect');
+        const prevVal = preserveSelection ? selectedHistoryId : '';
+        const list = data.histories || [];
+        select.innerHTML = '<option value="">目前即時軌跡</option>' + list.map(h => {
+          const km = ((h.total_distance_m || 0) / 1000).toFixed(2);
+          return `<option value="${h.id}">${h.name} (${h.point_count}筆 · ${km}km)</option>`;
+        }).join('');
+        if (prevVal && list.some(h => String(h.id) === String(prevVal))) {
+          select.value = String(prevVal);
+          selectedHistoryId = String(prevVal);
+        } else if (prevVal) {
+          select.value = '';
+          selectedHistoryId = '';
+        }
+      } catch (err) {
+        // Ignore transient dropdown refresh errors
+      }
+    }
+
+    function onHistorySelectChange() {
+      const val = document.getElementById('historySelect').value;
+      selectedHistoryId = val;
+      if (val) {
+        setActiveBtn('');
+      } else {
+        setActiveBtn('btnToday');
+      }
+      loadData(true);
+    }
+
+    function openHistoryManager() {
+      window.open('/history', '_blank');
+    }
+
+    async function saveToHistory() {
+      if (!confirm('確定要將目前所有軌跡儲存到新的 History，並清空目前軌跡與視窗紀錄嗎？')) {
+        return;
+      }
+      const btn = document.getElementById('btnSaveHistory');
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '儲存中...';
+      try {
+        const res = await fetch('/api/histories/save', { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.message || `HTTP ${res.status}`);
+        }
+        const h = data.history;
+        selectedHistoryId = '';
+        await loadHistoryOptions(false);
+        await loadData(true);
+        const statusEl = document.getElementById('statusCard');
+        statusEl.className = 'status-card';
+        statusEl.textContent = `已儲存至 History：${h.name}（共 ${h.point_count} 筆），已清空並正在自動記錄新起點...`;
+        setTimeout(() => loadData(true), 6000);
+        setTimeout(() => loadData(true), 12000);
+      } catch (err) {
+        alert(`儲存失敗：${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    }
+
+    function buildQuery() {
+      const params = new URLSearchParams();
+      const start = document.getElementById('startDate').value;
+      const end = document.getElementById('endDate').value;
+      if (start) params.set('start', start);
+      if (end) params.set('end', end);
+      const qs = params.toString();
+      return qs ? `?${qs}` : '';
+    }
+
+    function exportCsv() {
+      if (selectedHistoryId) {
+        window.location.href = `/api/histories/${selectedHistoryId}/export.csv`;
+        return;
+      }
+      window.location.href = `/api/export.csv${buildQuery()}`;
+    }
+
+    function makeNumberIcon(label, color) {
+      return L.divIcon({
+        className: '',
+        html: `<div class="num-marker" style="width:26px;height:26px;background:${color};">${label}</div>`,
+        iconSize: [26, 26],
+        iconAnchor: [13, 13],
+        popupAnchor: [0, -14],
+      });
+    }
+
+    function renderStatus(status) {
+      latestStatusCache = status;
+      const el = document.getElementById('statusCard');
+      if (!status) {
+        el.className = 'status-card';
+        el.innerHTML = '尚未有追蹤紀錄。請先啟動 <code>tracker.py</code> 開始抓取位置。';
+        return;
+      }
+      if (status.error_message) {
+        el.className = 'status-card error';
+        el.innerHTML = `
+          <div><strong>最後檢查發生錯誤</strong> (${fmtTime(status.checked_at)} · ${fmtMinutesAgo(status.checked_at)})</div>
+          <div style="margin-top:4px;">${status.error_message}</div>
+        `;
+        return;
+      }
+      el.className = 'status-card';
+      const bat = status.battery_pct != null
+        ? `🔋 ${status.battery_pct}%${status.charging ? ' (充電中)' : ''}`
+        : '';
+      const agoText = fmtMinutesAgo(status.checked_at);
+      const gapText = status.check_interval_sec != null
+        ? ` ｜ <strong>更新間距：</strong>${fmtIntervalMinutes(status.check_interval_sec)}`
+        : '';
+      el.innerHTML = `
+        <div class="status-row">
+          <span><strong>上次更新：</strong>${agoText}</span>
+          <span>${bat}</span>
+        </div>
+        <div><strong>更新時間：</strong>${fmtTime(status.checked_at)}${gapText}</div>
+        <div><strong>目前位置：</strong>${status.address || `${status.lat?.toFixed(5)}, ${status.lng?.toFixed(5)}`}</div>
+        <div><strong>距上次紀錄點：</strong>${fmtDist(status.distance_from_last_recorded_m)}</div>
+      `;
+    }
+
+    function makeArrowIcon(angleDeg) {
+      return L.divIcon({
+        className: '',
+        html: `<div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;transform:rotate(${angleDeg.toFixed(1)}deg);pointer-events:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,0.45));">
+          <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2 L21 21 L12 16 L3 21 Z" fill="#f97316" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+      });
+    }
+
+    function segmentBearingDeg(lat1, lng1, lat2, lng2) {
+      const midLatRad = (((lat1 + lat2) / 2) * Math.PI) / 180;
+      const dx = (lng2 - lng1) * Math.cos(midLatRad);
+      const dy = lat2 - lat1;
+      return (Math.atan2(dx, dy) * 180) / Math.PI;
+    }
+
+    function renderData(data, fitBounds) {
+      const pollMinRaw = (data.poll_interval_seconds || 180) / 60;
+      const pollMinText = Number.isInteger(pollMinRaw) ? String(pollMinRaw) : pollMinRaw.toFixed(1);
+      const thresholdM = Math.round(data.threshold_meters || 100);
+      document.getElementById('thresholdBadge').textContent = `輪詢 ${pollMinText} 分鐘 / 距離門檻 ${thresholdM} 米`;
+      document.getElementById('statCount').textContent = data.count;
+      document.getElementById('statDist').textContent = `${((data.total_distance_m || 0) / 1000).toFixed(2)} km`;
+      const isHistory = Boolean(data.is_history && data.history);
+      if (isHistory) {
+        latestStatusCache = null;
+        const h = data.history;
+        const el = document.getElementById('statusCard');
+        el.className = 'status-card history-banner';
+        el.innerHTML = `
+          <div class="status-row">
+            <span><strong>📂 歷史軌跡：</strong>${h.name}</span>
+            <button onclick="setQuickRange('today')" style="padding:2px 8px;font-size:11px;">返回即時軌跡</button>
+          </div>
+          <div><strong>存檔時間：</strong>${fmtTime(h.created_at)} ｜ 共 ${h.point_count} 筆</div>
+          <div><strong>時間範圍：</strong>${fmtTime(h.start_at)} ～ ${fmtTime(h.end_at)}</div>
+        `;
+      } else {
+        renderStatus(data.latest_status);
+      }
+
+      trajectoryLayer.clearLayers();
+      markersById.clear();
+
+      const points = data.points || [];
+      const timelineEl = document.getElementById('timeline');
+
+      if (points.length === 0) {
+        timelineEl.innerHTML = `
+          <div class="empty-state">
+            此時間區間尚無軌跡紀錄。<br/>
+            當位置變動超過 ${thresholdM} 公尺時，系統會自動記錄並繪製於地圖上。
+          </div>
+        `;
+        return;
+      }
+
+      const latlngs = points.map(p => [p.lat, p.lng]);
+
+      // Draw trajectory polyline and directional arrows
+      if (latlngs.length >= 2) {
+        L.polyline(latlngs, {
+          color: '#2563eb',
+          weight: 4,
+          opacity: 0.85,
+          lineJoin: 'round'
+        }).addTo(trajectoryLayer);
+
+        for (let i = 0; i < points.length - 1; i++) {
+          const p1 = points[i];
+          const p2 = points[i + 1];
+          if (Math.abs(p2.lat - p1.lat) < 0.00003 && Math.abs(p2.lng - p1.lng) < 0.00003) {
+            continue;
+          }
+          const midLat = (p1.lat + p2.lat) / 2;
+          const midLng = (p1.lng + p2.lng) / 2;
+          const angle = segmentBearingDeg(p1.lat, p1.lng, p2.lat, p2.lng);
+          L.marker([midLat, midLng], {
+            icon: makeArrowIcon(angle),
+            interactive: false,
+            zIndexOffset: 250
+          }).addTo(trajectoryLayer);
+        }
+      }
+
+      // Add numbered markers
+      points.forEach((p, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === points.length - 1;
+        const color = isLast ? '#dc2626' : (isFirst ? '#16a34a' : '#2563eb');
+        const label = String(idx + 1);
+        const gapSec = idx > 0
+          ? (new Date(p.recorded_at).getTime() - new Date(points[idx - 1].recorded_at).getTime()) / 1000
+          : null;
+        const gapHtml = gapSec != null && !isNaN(gapSec)
+          ? `<div>距前一點時間間距：${fmtIntervalMinutes(gapSec)}</div>`
+          : '';
+
+        const popupHtml = `
+          <div style="font-size:13px;line-height:1.5;min-width:210px;">
+            <div><strong>#${idx + 1} ${p.name}</strong> ${isFirst ? '(起點)' : (isLast ? '(最新紀錄)' : '')}</div>
+            <div>時間：${fmtTime(p.recorded_at)}（${fmtMinutesAgo(p.recorded_at)}）</div>
+            ${gapHtml}
+            ${p.reported_at ? `<div>回報時間：${fmtTime(p.reported_at)}</div>` : ''}
+            ${p.address ? `<div>地址：${p.address}</div>` : ''}
+            <div>座標：${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}</div>
+            <div>距前一點：${fmtDist(p.distance_from_prev_m)}</div>
+            ${p.battery_pct != null ? `<div>電量：${p.battery_pct}%</div>` : ''}
+            <div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <a href="https://www.google.com/maps?q=${p.lat},${p.lng}" target="_blank" rel="noopener" style="color:#2563eb;text-decoration:none;font-weight:600;">在 Google 地圖開啟 ↗</a>
+              ${isHistory ? '' : `<button class="btn-del" onclick="deletePoint(${p.id}, ${idx + 1}, event)">刪除此點</button>`}
+            </div>
+          </div>
+        `;
+
+        const marker = L.marker([p.lat, p.lng], {
+          icon: makeNumberIcon(label, color),
+          zIndexOffset: isLast ? 500 : (isFirst ? 300 : idx)
+        }).bindPopup(popupHtml).addTo(trajectoryLayer);
+
+        markersById.set(p.id, marker);
+      });
+
+      // Optional live status dot if newer and different from last recorded point
+      const st = data.latest_status;
+      if (st && !st.error_message && st.lat != null && st.lng != null) {
+        const lastPt = points[points.length - 1];
+        if (Math.abs(st.lat - lastPt.lat) > 0.00005 || Math.abs(st.lng - lastPt.lng) > 0.00005) {
+          L.polyline([[lastPt.lat, lastPt.lng], [st.lat, st.lng]], {
+            color: '#7c3aed',
+            weight: 2,
+            dashArray: '6, 6',
+            opacity: 0.75
+          }).addTo(trajectoryLayer);
+
+          L.circleMarker([st.lat, st.lng], {
+            radius: 7,
+            color: '#fff',
+            weight: 2,
+            fillColor: '#7c3aed',
+            fillOpacity: 0.95
+          }).bindPopup(`
+            <div style="font-size:13px;line-height:1.5;">
+              <div><strong>目前即時位置（尚未達 ${thresholdM}m 門檻）</strong></div>
+              <div>檢查時間：${fmtTime(st.checked_at)}</div>
+              ${st.address ? `<div>地址：${st.address}</div>` : ''}
+              <div>距上次紀錄：${fmtDist(st.distance_from_last_recorded_m)}</div>
+            </div>
+          `).addTo(trajectoryLayer);
+          latlngs.push([st.lat, st.lng]);
+        }
+      }
+
+      if (fitBounds || !hasFittedOnce) {
+        const bounds = L.latLngBounds(latlngs);
+        map.fitBounds(bounds, { padding: [45, 45], maxZoom: 16 });
+        hasFittedOnce = true;
+      }
+
+      // Render timeline in reverse chronological order (newest on top)
+      const itemsHtml = points.map((p, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === points.length - 1;
+        const cls = isLast ? 'latest' : (isFirst ? 'start' : '');
+        const gapSec = idx > 0
+          ? (new Date(p.recorded_at).getTime() - new Date(points[idx - 1].recorded_at).getTime()) / 1000
+          : null;
+        const gapLabel = gapSec != null && !isNaN(gapSec)
+          ? ` · 間距 ${fmtIntervalMinutes(gapSec)}`
+          : '';
+        const distBadge = idx === 0 ? '起點' : `+${fmtDist(p.distance_from_prev_m)}${gapLabel}`;
+        const batText = p.battery_pct != null ? ` · 🔋 ${p.battery_pct}%` : '';
+        return `
+          <div class="point-item" onclick="focusPoint(${p.id}, ${p.lat}, ${p.lng})">
+            <div class="point-top">
+              <span><span class="point-idx ${cls}">#${idx + 1}</span>${fmtTime(p.recorded_at)}</span>
+              <span class="point-dist">${distBadge}</span>
+            </div>
+            <div class="point-addr">${p.address || '（無地址資訊）'}</div>
+            <div class="point-meta">
+              <span>${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}${batText}</span>
+              ${isHistory ? '' : `<button class="btn-del" onclick="deletePoint(${p.id}, ${idx + 1}, event)">刪除</button>`}
+            </div>
+          </div>
+        `;
+      }).reverse().join('');
+
+      timelineEl.innerHTML = itemsHtml;
+    }
+
+    function focusPoint(id, lat, lng) {
+      map.flyTo([lat, lng], Math.max(map.getZoom(), 15), { duration: 0.5 });
+      const marker = markersById.get(id);
+      if (marker) marker.openPopup();
+    }
+
+    async function deletePoint(id, displayIndex, event) {
+      if (event) event.stopPropagation();
+      if (!confirm(`確定要刪除第 #${displayIndex} 筆軌跡點嗎？`)) return;
+      try {
+        const res = await fetch(`/api/points/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.message || `HTTP ${res.status}`);
+        }
+        await loadData(false);
+      } catch (err) {
+        alert(`刪除失敗：${err.message}`);
+      }
+    }
+
+    async function triggerForceRefresh() {
+      const btn = document.getElementById('btnForceRefresh');
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '抓取中...';
+      try {
+        const res = await fetch('/api/refresh-now', { method: 'POST' });
+        const data = await res.json();
+        const statusEl = document.getElementById('statusCard');
+        statusEl.className = data.ok ? 'status-card' : 'status-card error';
+        statusEl.textContent = data.message || (data.ok ? '已觸發即時更新' : '觸發失敗');
+        if (data.ok) {
+          setTimeout(() => loadData(true), 6000);
+          setTimeout(() => loadData(false), 12000);
+        }
+      } catch (err) {
+        alert(`即時更新失敗：${err.message}`);
+      } finally {
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = oldText;
+        }, 4000);
+      }
+    }
+
+    async function loadData(fitBounds = false) {
+      try {
+        const endpoint = selectedHistoryId
+          ? `/api/histories/${selectedHistoryId}/points`
+          : `/api/points${buildQuery()}`;
+        const res = await fetch(endpoint);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        renderData(data, fitBounds);
+      } catch (err) {
+        document.getElementById('statusCard').className = 'status-card error';
+        document.getElementById('statusCard').textContent = `載入資料失敗：${err.message}`;
+      }
+    }
+
+    (async function initPage() {
+      const params = new URLSearchParams(window.location.search);
+      const initialHistory = params.get('history');
+      if (initialHistory) {
+        selectedHistoryId = initialHistory;
+        await loadHistoryOptions(true);
+        if (selectedHistoryId) {
+          setActiveBtn('');
+          await loadData(true);
+          return;
+        }
+      } else {
+        await loadHistoryOptions(false);
+      }
+      setQuickRange('today');
+    })();
+
+    setInterval(() => {
+      if (latestStatusCache && !selectedHistoryId) {
+        renderStatus(latestStatusCache);
+      }
+    }, 10000);
+    setInterval(() => {
+      loadHistoryOptions(true);
+      if (document.getElementById('autoRefresh').checked && !selectedHistoryId) {
+        loadData(false);
+      }
+    }, 30000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Python
+__pycache__/
+*.pyc
+
+# 執行時自動產生的視窗位置（每台電腦各自不同）
+overlay_pos.json
