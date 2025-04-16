@@ -1,0 +1,13 @@
+# 背景程式的執行狀態（每 5 分鐘變動，不納入版本控管）
+suspicious-mail/state.json
+suspicious-mail/run.log
+suspicious-mail/known-senders.json
+mail-classifier/state.json
+mail-classifier/run.log
+mail-classifier/learn-cache.json
+
+# 逐月紀錄（背景程式持續寫入，含郵件寄件者與主旨）
+紀錄/
+
+# 從暫存區搬回的工作檔與備份（含同事姓名與郵件主旨）
+封存/

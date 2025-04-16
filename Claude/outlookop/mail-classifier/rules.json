@@ -1,0 +1,97 @@
+{
+  "Mode": "Live",
+  "LiveStarted": "2026-12-09 11:53",
+  "ModeNote": "DryRun = 只寫分類紀錄、不搬信；Live = 真的搬信（每次搬信都寫操作紀錄並可用 Undo-MailOp.ps1 復原）。",
+  "ClassifyLogDir": "..\\紀錄",
+  "ClassifyLogDirNote": "分類紀錄寫到 <ClassifyLogDir>\\<yyyy-MM>\\分類紀錄.csv（逐月一個資料夾）",
+  "FirstRunLookbackHours": 24,
+  "ScanDays": 7,
+  "WaitForSuspiciousCheck": true,
+  "SuspiciousStatePath": "..\\suspicious-mail\\state.json",
+  "FallbackDelayMinutes": 10,
+  "SkipCategories": ["可疑郵件"],
+  "SkipFlagged": true,
+  "Learn": {
+    "Enabled": true,
+    "Stores": ["{year}", "{prevyear}"],
+    "MinMails": 5,
+    "MinRatio": 0.9,
+    "CacheHours": 24
+  },
+  "FolderNote": "folder 寫法：\\\\<PST顯示名稱>\\<資料夾>；{year} 會換成信件的收信年份。DeletedItems = 刪除的郵件。",
+  "Groups": {
+    "ms5586-barco-god-membergroup": ["jiaxunguo@msi.com", "mikechang@msi.com", "anniemychen@msi.com", "vitislai@msi.com", "thomasytlin@msi.com", "tingsung@msi.com", "leonlin@msi.com"]
+  },
+  "GroupsNote": "寄件者群組，規則用 SenderInGroup 引用。ms5586-barco-god-membergroup：2026-12-11 依「1216 Release Test」信件的寄件者、收件者、副本建立。",
+  "Rules": [
+    {
+      "Id": "R1",
+      "Name": "ms5586 專案",
+      "Enabled": true,
+      "Match": [
+        { "SubjectContains": ["MS5586 commit code"] },
+        { "SenderIn": ["notifications@github.com"], "SubjectContains": ["ms5586"] },
+        { "SubjectContains": ["MTK Genio Platform(SAC)"], "BodyContains": ["MTK Platform: MT8371(G520)", "[BARCO][GOD][G520]"] },
+        { "SubjectContains": ["Jira ticket"], "BodyContains": ["CGO-"] },
+        { "SenderInGroup": ["ms5586-barco-god-membergroup"], "BodyOrSubjectContains": ["ms5586", "ms-5586", "ms_5586", "ms 5586", "god"] }
+      ],
+      "Folder": "\\\\2025-10：ms5586-barco-god-mtk-g520-mt8371-android15-mdep\\android-15%2F14",
+      "From": "原 Outlook 規則 3、7、13；2026-12-10 新增：主旨含「Jira ticket」且內文含「CGO-」（Barco CGO 工單）；2026-12-11 新增：寄件者在 ms5586-barco-god-membergroup，且主旨或內文含 ms5586（含 MS-5586 等寫法）或 god（不分大小寫）"
+    },
+    {
+      "Id": "R2",
+      "Name": "丟棄：社團、IT Daily News",
+      "Enabled": true,
+      "Match": [
+        { "BodyOrSubjectContains": ["籃球社", "游泳社", "桌球社", "海洋社", "羽球社", "寵愛社", "海洋活動社"] },
+        { "SubjectRegex": ["[【\\[［][^】\\]］\\s]{1,12}社[】\\]］\\-－]"] },
+        { "BodyOrSubjectContains": ["MSI IT Daily News"] }
+      ],
+      "Folder": "DeletedItems",
+      "From": "原 Outlook 規則 11、12；原本永久刪除，改成移到「刪除的郵件」（可復原）。2026-12-10 新增：主旨有【〇〇社】或【〇〇社-…】格式的社團信；2026-12-11 括號擴充為【】、[]、［］（[吉他社] 沒被抓）"
+    },
+    {
+      "Id": "R3",
+      "Name": "broadcast：公告帳號",
+      "Enabled": true,
+      "Match": [
+        { "SenderIn": ["gpadminservice", "msiewc@msi.com", "msihr@msi.com", "msihrd", "globalflow@msi.com", "msicc@msi.com", "corp.marketing@msi.com", "appliedai-service", "gpcontdev", "tw-store", "wwcompliance", "twess"] },
+        { "SenderDepartment": ["行政服務部", "行銷處"] }
+      ],
+      "Folder": "\\\\{year}\\broadcast",
+      "From": "新增：依 2026 broadcast 的公告帳號（不含個人）；12-11 加：寄件者部門為行政服務部、行銷處（依通訊錄）"
+    },
+    {
+      "Id": "R4",
+      "Name": "broadcast：公告關鍵字",
+      "Enabled": true,
+      "Match": [
+        { "SubjectContains": ["微星數位圖書館", "研發創新激勵活動", "公開測驗場次開始報名", "茶水間冰箱整理清潔", "智慧財產權週報", "Family Day", "醫務室", "【福委會", "【伙委會", "【提醒】"] },
+        { "SenderIn": ["irislai@msi.com"], "SubjectContains": ["MSIT公告字號"] },
+        { "BodyContains": ["BAN運籌一课", "BAN運籌一課"] }
+      ],
+      "Folder": "\\\\{year}\\broadcast",
+      "From": "原 Outlook 規則 1、2、4、5、6、8、9、10、14；醫務室放寬、BAN運籌一課補繁體、加【福委會】【伙委會】【提醒】"
+    },
+    {
+      "Id": "R5",
+      "Name": "AI 工具通知",
+      "Enabled": true,
+      "Match": [
+        { "SenderDomain": ["anthropic.com", "claude.com", "linear.app"] }
+      ],
+      "Folder": "\\\\{year}\\acs sw ai agent codex cluade",
+      "From": "新增"
+    },
+    {
+      "Id": "R6",
+      "Name": "Redmine / GitLab 通知",
+      "Enabled": true,
+      "Match": [
+        { "SenderIn": ["redmine@msi.com", "acs-ultron@msi.com"] }
+      ],
+      "Folder": "\\\\{year}\\acs sw",
+      "From": "新增；ms5586 相關的已先被 R1 分走"
+    }
+  ]
+}

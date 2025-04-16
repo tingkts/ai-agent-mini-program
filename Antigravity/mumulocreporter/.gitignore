@@ -1,0 +1,13 @@
+# Sensitive local data (Google login session, target config & location history)
+.env
+browser_profile/
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Python / virtual environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

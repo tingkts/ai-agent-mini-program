@@ -1,0 +1,305 @@
+﻿{
+  "ExportedAt": "2026-12-09T11:52:49",
+  "Note": "停用前的 Outlook 規則備份（人讀用，非 .rwz）",
+  "RuleCount": 14,
+  "Rules": [
+    {
+      "Order": 1,
+      "Name": "broadcast：微星數位圖書館",
+      "Enabled": true,
+      "IsLocalRule": true,
+      "Conditions": {
+        "Subject": {
+          "Text": [
+            "微星數位圖書館"
+          ]
+        }
+      },
+      "Exceptions": {},
+      "Actions": {
+        "MoveToFolder": {
+          "Folder": "\\\\2026\\broadcast"
+        },
+        "Stop": {}
+      }
+    },
+    {
+      "Order": 2,
+      "Name": "broadcast：irislai(賴俞勳) MSIT公告字號：管理系統",
+      "Enabled": true,
+      "IsLocalRule": true,
+      "Conditions": {
+        "From": {
+          "Recipients": [
+            "irislai(賴俞勳) </o=MSI/ou=Exchange Administrative Group (FYDIBOHF23SPDLT)/cn=Recipients/cn=b6d67cfa6875476183550c500b637782-irislai>"
+          ]
+        },
+        "Subject": {
+          "Text": [
+            "MSIT公告字號：管理系統"
+          ]
+        }
+      },
+      "Exceptions": {},
+      "Actions": {
+        "MoveToFolder": {
+          "Folder": "\\\\2026\\broadcast"
+        },
+        "Stop": {}
+      }
+    },
+    {
+      "Order": 3,
+      "Name": "ms5586：MS5586 commit code",
+      "Enabled": true,
+      "IsLocalRule": true,
+      "Conditions": {
+        "Subject": {
+          "Text": [
+            "MS5586 commit code"
+          ]
+        }
+      },
+      "Exceptions": {},
+      "Actions": {
+        "MoveToFolder": {
+          "Folder": "\\\\2025-10：ms5586-barco-god-mtk-g520-mt8371-android15-mdep\\android-15%2F14"
+        },
+        "Stop": {}
+      }
+    },
+    {
+      "Order": 4,
+      "Name": "broadcast：msihrd@msi.com.tw 研發創新激勵活動",
+      "Enabled": true,
+      "IsLocalRule": true,
+      "Conditions": {
+        "Subject": {
+          "Text": [
+            "研發創新激勵活動"
+          ]
+        }
+      },
+      "Exceptions": {},
+      "Actions": {
+        "MoveToFolder": {
+          "Folder": "\\\\2026\\broadcast"
+        },
+        "Stop": {}
+      }
+    },
+    {
+      "Order": 5,
+      "Name": "broadcast：TOEIC 公開測驗場次開始報名",
+      "Enabled": true,
+      "IsLocalRule": true,
+      "Conditions": {
+        "Subject": {
+          "Text": [
+            "公開測驗場次開始報名"
+          ]
+        }
+      },
+      "Exceptions": {},
+      "Actions": {
+        "MoveToFolder": {
+          "Folder": "\\\\2026\\broadcast"
+        },
+        "Stop": {}
+      }
+    },
+    {
+      "Order": 6,
+      "Name": "broadcast：行政服務部 茶水間冰箱整理清潔",
+      "Enabled": true,
+      "IsLocalRule": true,
+      "Conditions": {
+        "Subject": {
+          "Text": [
+            "茶水間冰箱整理清潔"
+          ]
+        }
+      },
+      "Exceptions": {},
+      "Actions": {
+        "MoveToFolder": {
+          "Folder": "\\\\2026\\broadcast"
+        },
+        "Stop": {}
+      }
+    },
+    {
+      "Order": 7,
+      "Name": "ms8856 notifications@github.com",
+      "Enabled": true,
+      "IsLocalRule": true,
+      "Conditions": {
+        "SenderAddress": {
+          "Address": [
+            "notifications@github.com"
+          ]
+        },
+        "Subject": {
+          "Text": [
+            "ms5586"
+          ]
+        }
+      },
+      "Exceptions": {},
+      "Actions": {
+        "MoveToFolder": {
+          "Folder": "\\\\2025-10：ms5586-barco-god-mtk-g520-mt8371-android15-mdep\\android-15%2F14"
+        },
+        "Stop": {}
+      }
+    },
+    {
+      "Order": 8,
+      "Name": "broadcast：醫務室健康講座",
+      "Enabled": true,
+      "IsLocalRule": true,
+      "Conditions": {
+        "Subject": {
+          "Text": [
+            "醫務室健康講座"
+          ]
+        }
+      },
+      "Exceptions": {},
+      "Actions": {
+        "MoveToFolder": {
+          "Folder": "\\\\2026\\broadcast"
+        },
+        "Stop": {}
+      }
+    },
+    {
+      "Order": 9,
+      "Name": "broadcast：BAN運籌一課",
+      "Enabled": true,
+      "IsLocalRule": true,
+      "Conditions": {
+        "Body": {
+          "Text": [
+            "BAN運籌一课"
+          ]
+        }
+      },
+      "Exceptions": {},
+      "Actions": {
+        "MoveToFolder": {
+          "Folder": "\\\\2026\\broadcast"
+        },
+        "Stop": {}
+      }
+    },
+    {
+      "Order": 10,
+      "Name": "broadcast：智慧財產權週報",
+      "Enabled": true,
+      "IsLocalRule": true,
+      "Conditions": {
+        "Subject": {
+          "Text": [
+            "智慧財產權週報"
+          ]
+        }
+      },
+      "Exceptions": {},
+      "Actions": {
+        "MoveToFolder": {
+          "Folder": "\\\\2026\\broadcast"
+        },
+        "Stop": {}
+      }
+    },
+    {
+      "Order": 11,
+      "Name": "trash：社團",
+      "Enabled": true,
+      "IsLocalRule": true,
+      "Conditions": {
+        "BodyOrSubject": {
+          "Text": [
+            "籃球社",
+            "游泳社",
+            "桌球社",
+            "海洋社",
+            "羽球社",
+            "寵愛社",
+            "海洋活動社"
+          ]
+        }
+      },
+      "Exceptions": {},
+      "Actions": {
+        "DeletePermanently": {},
+        "Stop": {}
+      }
+    },
+    {
+      "Order": 12,
+      "Name": "trash：MSI IT Daily News",
+      "Enabled": true,
+      "IsLocalRule": true,
+      "Conditions": {
+        "BodyOrSubject": {
+          "Text": [
+            "MSI IT Daily News"
+          ]
+        }
+      },
+      "Exceptions": {},
+      "Actions": {
+        "DeletePermanently": {},
+        "Stop": {}
+      }
+    },
+    {
+      "Order": 13,
+      "Name": "redmine：G520 / ms5586",
+      "Enabled": true,
+      "IsLocalRule": true,
+      "Conditions": {
+        "Body": {
+          "Text": [
+            "MTK Platform: MT8371(G520)",
+            "[BARCO][GOD][G520]"
+          ]
+        },
+        "Subject": {
+          "Text": [
+            "MTK Genio Platform(SAC)"
+          ]
+        }
+      },
+      "Exceptions": {},
+      "Actions": {
+        "MoveToFolder": {
+          "Folder": "\\\\2025-10：ms5586-barco-god-mtk-g520-mt8371-android15-mdep\\android-15%2F14"
+        },
+        "Stop": {}
+      }
+    },
+    {
+      "Order": 14,
+      "Name": "broadcast：福委會 Family Day",
+      "Enabled": true,
+      "IsLocalRule": true,
+      "Conditions": {
+        "Subject": {
+          "Text": [
+            "Family Day"
+          ]
+        }
+      },
+      "Exceptions": {},
+      "Actions": {
+        "MoveToFolder": {
+          "Folder": "\\\\2026\\broadcast"
+        },
+        "Stop": {}
+      }
+    }
+  ]
+}
