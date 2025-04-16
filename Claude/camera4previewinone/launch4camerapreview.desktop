@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=launch4camerapreview
+Name[zh_TW]=四分割攝影機預覽
+Comment=Jetson CSI camera 2x2 fullscreen preview (/dev/video0-3)
+Comment[zh_TW]=CSI 攝影機全螢幕四分割預覽 (/dev/video0-3)
+Exec=/usr/bin/python3 "/home/nano/task-demo-chat/camera4previewinone/launch4camerapreview.py"
+Path=/home/nano/task-demo-chat/camera4previewinone
+Icon=/home/nano/task-demo-chat/camera4previewinone/launch4camerapreview.png
+Terminal=false
+StartupNotify=true
+Categories=AudioVideo;Video;
